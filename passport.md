@@ -41,9 +41,9 @@ exports.isNotLoggedIn = (req, res, next) => {
 ```
 
 ## deserializeUser
-**`serializeUser에서 `**done으로 넘겨주는 user가 **`deserializeUser의`** 첫 번째 매개변수로 전달되기 때문에 **`둘의 타입이 항상 일치해야 합니다.`** 
+**`serializeUser에서 `** done으로 넘겨주는 user가 **`deserializeUser의`** 첫 번째 매개변수로 전달되기 때문에 **`둘의 타입이 항상 일치해야 합니다.`** 
     
-__`만약 serializeUser에서 user.id만 넘겨줬다면 deserializeUser의 첫 번째 매개변수도 id를 받아야 한다.` __
+__만약 serializeUser에서 user.id만 넘겨줬다면 deserializeUser의 첫 번째 매개변수도 id를 받아야 한다.__
 
 id만 있으면 그 자체로는 req.user을 만들 수 없기 때문에 __`User.findOne(id) 메소드로 완전한 user 객체를 만들어서 done을 해주면 됩니다.`__ 
 
@@ -78,7 +78,7 @@ deserializeUser는 모든 요청에 실행되기 때문에 DB 조회를 캐싱�
 
 __if: 메모리(session)에 user.id 저장 시__
 
-1. 매 요청 시마다 app.js의 passport.session()에서 index.js의 **`passport.deserializeUser()`**가 실행. 
+1. 매 요청 시마다 app.js의 passport.session()에서 index.js의 **`passport.deserializeUser()`** 가 실행. 
 
 2. user.id를 DB조회 후 req.user로 저장
 so. 캐싱 
@@ -117,12 +117,12 @@ function localStrategy(passport) {
         // done(null, 사용자정보)
         // done(null, false, 실패정보)
         try {
-            const exUser = await User.findOne({ where: { email } });
-            if (exUser) {
+            const checkUser = await User.findOne({ where: { email } });
+            if (checkUser) {
                 // 비밀번호 검사
-                const result = await bcrypt.compare(password, exUser.password);
-                if (result) {
-                    done(null, exUser);
+                const resultcompare = await bcrypt.compare(password, checkUser.password);
+                if (resultcompare) {
+                    done(null, checkUser);
                 } else {
                     done(null, false, { message: '이메일-비밀번호가 일치하지 않습니다.' });
                 }
@@ -195,28 +195,28 @@ __kakaostrategy.js__
 __로그인은 카카오가 대신 처리해주지만 디비에 사용자를 저장해주기로 한다. (snsId, provider 사용)__
 ```javascript
 function kakaoStrategy(passport) {
-    // (2) (3)
+    // (2) (4)
     passport.use(new KakaoStrategy({
         clientID: process.env.KAKAO_ID,
         callbackURL: '/auth/kakao/callback',
     }, async (_acessToken, _refreshToken, profile, done) => {
         try {
-            const exUser = await User.findOne({
+            const checkUser = await User.findOne({
                 where: {
                     snsId: profile.id,
                     provider: 'kakao',
                 },
             });
-            if (exUser) {
-                done(null, exUser);
+            if (checkUser) {
+                done(null, checkUser);
             } else {
-                const newUser = await User.create({
+                const createUser = await User.create({
                     email: profile._json && profile._json.kaccount_email,
                     nick: profile._json.properties.nickname,
                     snsId: profile.id,
                     provider: 'kakao',
                 });
-                done(null, newUser);
+                done(null, createUser);
             }
         } catch (error) {
             console.error(error);
