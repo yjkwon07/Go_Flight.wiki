@@ -3,10 +3,10 @@
 ## serializeUser
 __`req.login()`시에 serializeUser호출__
 
-serializeUser은 방금 전에 로그인 성공 시 실행되는 `done(null, user);`에서 `user 객체를` 전달받아 __`세션(정확히는 req.session.passport.user)`__ 에 저장합니다. 
+serializeUser은 방금 전에 로그인 성공 시 실행되는 __`done(null, user);`__ 에서 __`user 객체를`__ 전달받아 __`세션(정확히는 req.session.passport.user)`__ 에 저장합니다. 
 
 ### 🤔 why Session?
-세션이 있어야 페이지 이동 시에도 `로그인 정보가 유지될 수` 있습니다.
+세션이 있어야 페이지 이동 시에도 __`로그인 정보가 유지될 수`__ 있습니다.
 
 ```javascript 
 passport.serializeUser((user, done) => {
@@ -41,13 +41,13 @@ exports.isNotLoggedIn = (req, res, next) => {
 ```
 
 ## deserializeUser
-`serializeUser에서 `done으로 넘겨주는 user가 `deserializeUser의` 첫 번째 매개변수로 전달되기 때문에 `둘의 타입이 항상 일치해야 합니다.` 
+**`serializeUser에서 `**done으로 넘겨주는 user가 **`deserializeUser의`** 첫 번째 매개변수로 전달되기 때문에 **`둘의 타입이 항상 일치해야 합니다.`** 
     
 __`만약 serializeUser에서 user.id만 넘겨줬다면 deserializeUser의 첫 번째 매개변수도 id를 받아야 한다.` __
 
 id만 있으면 그 자체로는 req.user을 만들 수 없기 때문에 __`User.findOne(id) 메소드로 완전한 user 객체를 만들어서 done을 해주면 됩니다.`__ 
 
-해당하는 유저 정보가 있으면 `done의 두 번째 인자를 req.user에` 저장하고, 요청을 처리할 때 __`유저의 정보를 req.user를 통해서 `넘겨줍니다.__
+해당하는 유저 정보가 있으면 **`done의 두 번째 인자를 req.user에`** 저장하고, 요청을 처리할 때 __`유저의 정보를 req.user를 통해서 `넘겨줍니다.__
     
 ```javascript
 passport.deserializeUser((id, done) => {
@@ -78,7 +78,7 @@ deserializeUser는 모든 요청에 실행되기 때문에 DB 조회를 캐싱�
 
 __if: 메모리(session)에 user.id 저장 시__
 
-1. 매 요청 시마다 app.js의 passport.session()에서 index.js의 `passport.deserializeUser()`가 실행. 
+1. 매 요청 시마다 app.js의 passport.session()에서 index.js의 **`passport.deserializeUser()`**가 실행. 
 
 2. user.id를 DB조회 후 req.user로 저장
 so. 캐싱 
@@ -101,9 +101,9 @@ if(user[id]){
 ## local
 [참고](https://www.zerocho.com/category/NodeJS/post/57b7101ecfbef617003bf457)
 
-`urlencoded` 미들웨어가 해석한 `req.body의 값들을` usernameField, passwordField에 연결한다.
+**`urlencoded`** 미들웨어가 해석한 **`req.body의 값들을`** usernameField, passwordField에 연결한다.
 
-`usernameField와` `passwordField는` 어떤 폼(form) 필드로부터 아이디와 비밀번호를 전달받을 지 설정하는 옵션입니다.
+**`usernameField와`** **`passwordField는`** 어떤 폼(form) 필드로부터 아이디와 비밀번호를 전달받을 지 설정하는 옵션입니다.
 
 ```javascript
 function localStrategy(passport) {
