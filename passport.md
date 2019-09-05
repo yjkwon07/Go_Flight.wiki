@@ -174,7 +174,12 @@ router.post('/login', isNotLoggedIn, (req, res, next) => { // req.body.email, re
 1. /auth/kakao 호출
 2. 카카오 로그인
 3. /auth/kakao/callback으로 profile 반환
-          
+
+### 언제 req.login?? 🤔🤔🤔
+serializeUser는 req.login 시에 호출 된다.
+
+카카오 전략에서는 req.login을 찾을 수 없는데 strategy에서 done을 하면 내부적으로 req.login이 된다.
+
 __auth.js__
 ```javascript
 // (1)
